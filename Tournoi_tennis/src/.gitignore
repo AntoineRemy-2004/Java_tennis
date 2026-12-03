@@ -1,0 +1,14 @@
+# Compilation
+/bin/
+/target/
+*.class
+
+# Eclipse
+.settings/
+.metadata/
+.recommenders/
+
+# Système
+.DS_Store
+Thumbs.db
+*.log
