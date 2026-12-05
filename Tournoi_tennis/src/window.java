@@ -22,9 +22,6 @@ public class window extends JFrame {
 	public CBoutonMatch[] demis = new CBoutonMatch[2];
 	public CBoutonMatch finale;
 
-	/**
-	 * Launch the application.
-	 */
 	public static void main(String[] args) {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
@@ -38,14 +35,12 @@ public class window extends JFrame {
 		});
 	}
 
-	/**
-	 * Create the frame.
-	 */
 	public window() {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(50, 50, 1130, 560);
 		contentPane = new JPanel() {
 			@Override
+			//affichage fait avec IA (j'avais pas envie de perdre de temp a faire chaque trait)
 			protected void paintComponent(Graphics g) {
 				super.paintComponent(g);
 				g.drawString("Poules", 20, 82);
@@ -127,14 +122,14 @@ public class window extends JFrame {
 		finale.finir();
 	}
 
-	// prepare un quart : 1er de la poule pa contre 2e de la poule pb
+	
 	public void preparer_quart(int q, int pa, int pb) {
 		if (quarts[q].etat == -1 && boutons_poules[pa].etat == 3 && boutons_poules[pb].etat == 3) {
 			quarts[q].preparer(boutons_poules[pa].poule.premier, boutons_poules[pb].poule.deuxieme);
 		}
 	}
 
-	// appele a la fin de chaque poule et de chaque match : remplit l'arbre
+	//remplis arbre
 	public synchronized void maj_tableau() {
 		preparer_quart(0, 0, 1);
 		preparer_quart(1, 2, 3);
@@ -342,7 +337,7 @@ class CBoutonMatch extends JButton {
 		maj_texte();
 	}
 
-	// joue le match en rapide (a appeler hors EDT) et attend la fin
+	// joue le match en rapide
 	public void finir() {
 		if (etat == 0) {
 			lancer(true);
